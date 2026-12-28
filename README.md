@@ -25,6 +25,18 @@ npm run package
 code --install-extension tiger-lsp-0.1.0.vsix
 ```
 
+### Nix
+
+The flake provides the extension as `packages.<system>.default`. For example, with Home Manager and this flake as the input `tiger-lsp-vscode`:
+
+```nix
+programs.vscode.profiles.default.extensions = [
+  inputs.tiger-lsp-vscode.packages.${pkgs.stdenv.hostPlatform.system}.default
+];
+```
+
+## Usage
+
 Open a mod, or a folder that contains mods up to three levels down. A mod is a directory with a `.metadata/metadata.json`.
 
 ## Settings
