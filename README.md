@@ -17,13 +17,13 @@ cargo build --release -p vic3-tiger -p tiger-lsp
 
 Put `tiger-lsp` and `vic3-tiger` from `target/release` in your `PATH`, or set `tiger.serverPath` to the path of `tiger-lsp`. With Nix, `nix profile install github:HelveticaStd/tiger` installs both.
 
-Then build and install the extension:
+Then download the `.vsix` from the [latest release](https://github.com/HelveticaStd/tiger-lsp-vscode/releases/latest) and install it:
 
 ```sh
-npm install
-npm run package
-code --install-extension tiger-lsp-0.1.0.vsix
+code --install-extension tiger-lsp-*.vsix
 ```
+
+To build the `.vsix` yourself, run `npm install` and `npm run package`.
 
 ### Nix
 
@@ -66,3 +66,5 @@ If another Paradox extension claims the same files, choose the language with `fi
 Press F5 in VS Code to run the extension. `npm test` runs the integration test in a downloaded VS Code. It needs `tiger-lsp` and `vic3-tiger` in `PATH`, and Victoria 3 installed.
 
 To test with an installed editor, set `VSCODE_EXECUTABLE` to its Electron program.
+
+Run `just release` to release the next `YY.M.PATCH` version. It pushes a tag, and a GitHub workflow builds the extension and publishes the release.

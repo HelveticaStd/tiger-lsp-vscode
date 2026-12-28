@@ -72,7 +72,13 @@
       });
 
       devShells = forAllSystems (pkgs: {
-        default = pkgs.mkShell { packages = [ pkgs.nodejs ]; };
+        default = pkgs.mkShell {
+          packages = [
+            pkgs.just
+            pkgs.nodejs
+            pkgs.nushell
+          ];
+        };
       });
 
       formatter = forAllSystems (pkgs: pkgs.nixfmt);
