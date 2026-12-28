@@ -1,0 +1,179 @@
+{
+  "name": "tiger-lsp",
+  "displayName": "Tiger for Victoria 3",
+  "description": "Diagnostics, completion, hover, go-to-definition and highlighting for Victoria 3 mods, powered by tiger-lsp",
+  "version": "0.1.0",
+  "publisher": "HelveticaStd",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HelveticaStd/tiger-lsp-vscode"
+  },
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "keywords": [
+    "victoria 3",
+    "vic3",
+    "paradox",
+    "pdxscript",
+    "modding"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:.metadata/metadata.json",
+    "workspaceContains:*/.metadata/metadata.json",
+    "workspaceContains:*/*/.metadata/metadata.json",
+    "workspaceContains:*/*/*/.metadata/metadata.json"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "The language server only runs in trusted workspaces."
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "The language server needs files on disk."
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "pdxscript",
+        "aliases": [
+          "Paradox Script",
+          "pdxscript"
+        ],
+        "extensions": [
+          ".gui"
+        ],
+        "filenamePatterns": [
+          "**/common/**/*.txt",
+          "**/events/**/*.txt",
+          "**/gfx/**/*.txt",
+          "**/map_data/**/*.txt"
+        ],
+        "configuration": "./languages/pdxscript.json"
+      },
+      {
+        "id": "pdxlocalization",
+        "aliases": [
+          "Paradox Localization",
+          "pdxlocalization"
+        ],
+        "filenamePatterns": [
+          "*_l_*.yml"
+        ],
+        "configuration": "./languages/pdxlocalization.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "pdxscript",
+        "scopeName": "source.pdxscript",
+        "path": "./syntaxes/pdxscript.tmLanguage.json"
+      },
+      {
+        "language": "pdxlocalization",
+        "scopeName": "source.pdxlocalization",
+        "path": "./syntaxes/pdxlocalization.tmLanguage.json"
+      }
+    ],
+    "configurationDefaults": {
+      "[pdxscript]": {
+        "editor.semanticHighlighting.enabled": true,
+        "editor.insertSpaces": false,
+        "files.encoding": "utf8bom"
+      },
+      "[pdxlocalization]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2,
+        "files.encoding": "utf8bom"
+      }
+    },
+    "commands": [
+      {
+        "command": "tiger.restart",
+        "title": "Restart Language Server",
+        "category": "Tiger"
+      },
+      {
+        "command": "tiger.showOutput",
+        "title": "Show Output",
+        "category": "Tiger"
+      }
+    ],
+    "configuration": {
+      "title": "Tiger",
+      "properties": {
+        "tiger.serverPath": {
+          "type": "string",
+          "default": "tiger-lsp",
+          "scope": "machine-overridable",
+          "markdownDescription": "The `tiger-lsp` executable: a name to look up in `PATH`, or a path. `~` and `${workspaceFolder}` are expanded."
+        },
+        "tiger.tigerPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "The `vic3-tiger` executable. If empty, `tiger-lsp` looks in its own directory and then in `PATH`."
+        },
+        "tiger.gamePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "The main directory of Victoria 3. If empty, `vic3-tiger` finds it through Steam."
+        },
+        "tiger.extraArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine-overridable",
+          "markdownDescription": "More options for `vic3-tiger`, for example `[\"--workshop\", \"/path/to/workshop\"]`."
+        },
+        "tiger.checkOnSaveOnly": {
+          "type": "boolean",
+          "default": false,
+          "scope": "window",
+          "description": "Check the mod when a file is saved, and not while typing. Completion and highlighting then use the saved files."
+        },
+        "tiger.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "scope": "window",
+          "description": "Log the communication with the language server."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --outfile=dist/extension.js",
+    "watch": "npm run build -- --sourcemap --watch",
+    "check": "tsc --noEmit",
+    "test": "npm run build && node test/run.mjs",
+    "vscode:prepublish": "npm run check && npm run build -- --minify",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "1.91",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

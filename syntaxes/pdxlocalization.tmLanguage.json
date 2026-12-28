@@ -1,0 +1,38 @@
+{
+  "scopeName": "source.pdxlocalization",
+  "patterns": [
+    { "name": "comment.line.number-sign.pdxlocalization", "match": "^\\s*#.*$" },
+    { "name": "keyword.control.pdxlocalization", "match": "^\\x{FEFF}?\\s*l_\\w+:" },
+    {
+      "begin": "^\\s*([^\\s:#\"]+)(:)(\\d*)\\s*(\")",
+      "beginCaptures": {
+        "1": { "name": "entity.name.tag.pdxlocalization" },
+        "2": { "name": "punctuation.separator.pdxlocalization" },
+        "3": { "name": "constant.numeric.pdxlocalization" },
+        "4": { "name": "string.quoted.double.pdxlocalization" }
+      },
+      "end": "(\")\\s*(#[^\"]*)?$|$",
+      "endCaptures": {
+        "1": { "name": "string.quoted.double.pdxlocalization" },
+        "2": { "name": "comment.line.number-sign.pdxlocalization" }
+      },
+      "contentName": "string.quoted.double.pdxlocalization",
+      "patterns": [
+        { "name": "constant.character.escape.pdxlocalization", "match": "\\\\." },
+        { "name": "variable.parameter.pdxlocalization", "match": "\\$[^$\\s\"]+\\$" },
+        { "name": "constant.other.icon.pdxlocalization", "match": "@[^!\\s\"]+!" },
+        { "name": "keyword.other.format.pdxlocalization", "match": "#!|#[\\w;:]+" },
+        {
+          "name": "meta.embedded.expression.pdxlocalization",
+          "begin": "\\[",
+          "end": "\\]|(?=\"\\s*$)|$",
+          "patterns": [
+            { "name": "string.quoted.single.pdxlocalization", "match": "'[^']*'" },
+            { "name": "entity.name.function.pdxlocalization", "match": "\\w+(?=\\()" },
+            { "name": "variable.other.pdxlocalization", "match": "\\w+" }
+          ]
+        }
+      ]
+    }
+  ]
+}

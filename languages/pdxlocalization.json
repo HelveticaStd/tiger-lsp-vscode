@@ -1,0 +1,7 @@
+{
+  "comments": { "lineComment": "#" },
+  "brackets": [["[", "]"], ["(", ")"]],
+  "autoClosingPairs": [["[", "]"], ["(", ")"]],
+  "surroundingPairs": [["[", "]"], ["(", ")"], ["\"", "\""], ["$", "$"], ["'", "'"]],
+  "wordPattern": { "pattern": "[\\p{L}\\p{N}_-]+", "flags": "u" }
+}

@@ -1,0 +1,20 @@
+﻿namespace = tiger_test
+
+tiger_test.1 = {
+	type = country_event
+	placement = root
+	title = tiger_test.1.t
+	desc = tiger_test.1.t
+	flavor = tiger_test.1.t
+
+	immediate = {
+		every_scope_state = {
+			not_a_real_effect = yes
+		}
+	}
+
+	option = {
+		name = tiger_test.1.t
+		add_treasury = 100
+	}
+}

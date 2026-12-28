@@ -1,0 +1,32 @@
+{
+  "scopeName": "source.pdxscript",
+  "patterns": [
+    { "name": "comment.line.number-sign.pdxscript", "match": "#.*$" },
+    {
+      "name": "string.quoted.double.pdxscript",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [{ "include": "#parameter" }]
+    },
+    { "include": "#parameter" },
+    { "name": "variable.other.constant.pdxscript", "match": "@[\\w:]+" },
+    {
+      "name": "constant.numeric.pdxscript",
+      "match": "(?<![^\\s={}<>!?\"#])-?\\d[\\d.]*%?(?![^\\s={}<>!?\"#])"
+    },
+    { "name": "constant.language.pdxscript", "match": "(?<![\\w:.])(yes|no)(?![\\w:.])" },
+    {
+      "name": "keyword.control.pdxscript",
+      "match": "(?<![\\w:.])(if|else_if|else|while|switch|limit|trigger_if|trigger_else_if|trigger_else|AND|OR|NOT|NOR|NAND)(?![\\w:.])"
+    },
+    { "name": "keyword.operator.pdxscript", "match": "[<>!?=]?=|[<>]" },
+    { "name": "punctuation.section.block.pdxscript", "match": "[{}]" },
+    {
+      "name": "variable.other.property.pdxscript",
+      "match": "[^\\s={}<>!?\"#$@]+(?=\\s*([<>!?]?=|[<>]))"
+    }
+  ],
+  "repository": {
+    "parameter": { "name": "variable.parameter.pdxscript", "match": "\\$\\w+\\$" }
+  }
+}
