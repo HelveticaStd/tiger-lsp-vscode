@@ -90,6 +90,7 @@
         "files.encoding": "utf8bom"
       },
       "[pdxlocalization]": {
+        "editor.semanticHighlighting.enabled": true,
         "editor.insertSpaces": true,
         "editor.tabSize": 2,
         "files.encoding": "utf8bom"

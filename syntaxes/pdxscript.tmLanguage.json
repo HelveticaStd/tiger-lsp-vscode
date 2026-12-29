@@ -6,7 +6,7 @@
       "name": "string.quoted.double.pdxscript",
       "begin": "\"",
       "end": "\"|$",
-      "patterns": [{ "include": "#parameter" }]
+      "patterns": [{ "include": "#parameter" }, { "include": "#expression" }]
     },
     { "include": "#parameter" },
     { "name": "variable.other.constant.pdxscript", "match": "@[\\w:]+" },
@@ -27,6 +27,17 @@
     }
   ],
   "repository": {
-    "parameter": { "name": "variable.parameter.pdxscript", "match": "\\$\\w+\\$" }
+    "parameter": { "name": "variable.parameter.pdxscript", "match": "\\$\\w+\\$" },
+    "expression": {
+      "name": "meta.embedded.expression.pdxscript",
+      "begin": "\\[",
+      "end": "\\]|(?=\")|$",
+      "patterns": [
+        { "include": "#parameter" },
+        { "name": "string.quoted.single.pdxscript", "match": "'[^'\"]*'" },
+        { "name": "entity.name.function.pdxscript", "match": "\\w+(?=\\()" },
+        { "name": "variable.other.pdxscript", "match": "\\w+" }
+      ]
+    }
   }
 }

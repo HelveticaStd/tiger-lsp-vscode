@@ -4,6 +4,7 @@ A VS Code extension for [`tiger-lsp`](https://github.com/HelveticaStd/tiger), th
 
 - Reports from `vic3-tiger` as diagnostics, while typing or on save
 - Completion, hover and go-to-definition for triggers, effects, items, variables and localization keys
+- Completion, hover and highlighting for datafunction expressions such as `[GetPlayer.GetName]` in gui and localization files
 - Inlay hints with the scope types of script blocks
 - Syntax highlighting for script and localization, refined by the server's semantic tokens
 

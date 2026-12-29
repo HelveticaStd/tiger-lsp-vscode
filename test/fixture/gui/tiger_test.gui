@@ -1,0 +1,4 @@
+﻿widget = {
+	name = "tiger_test"
+	raw_text = "[GetPlayer.GetName]"
+}
