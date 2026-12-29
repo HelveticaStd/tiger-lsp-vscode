@@ -3,6 +3,7 @@
 A VS Code extension for [`tiger-lsp`](https://github.com/HelveticaStd/tiger), the language server for Victoria 3 mods.
 
 - Reports from `vic3-tiger` as diagnostics, while typing or on save
+- Quick fix that adds a [`#tiger-inject`](https://github.com/HelveticaStd/tiger/blob/main/annotations.md#injected-modifier-values) comment with the current totals of injected modifiers
 - Completion, hover and go-to-definition for triggers, effects, items, variables and localization keys
 - Completion, hover and highlighting for datafunction expressions such as `[GetPlayer.GetName]` in gui and localization files
 - Inlay hints with the scope types of script blocks

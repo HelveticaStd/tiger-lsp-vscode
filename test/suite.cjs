@@ -69,6 +69,26 @@ async function testExpression(uri, languageId) {
   });
 }
 
+/** Apply the quick fix for a modifier without a sum annotation. */
+async function testQuickFix(uri) {
+  const document = await vscode.workspace.openTextDocument(uri);
+  await vscode.window.showTextDocument(document);
+  const findProblem = () =>
+    vscode.languages.getDiagnostics(uri).find((d) => d.message.includes("missing sum annotation"));
+  const { range } = await eventually("diagnostics for an injection", findProblem);
+  const action = await eventually("quick fix", async () => {
+    const kind = vscode.CodeActionKind.QuickFix.value;
+    const actions = await run("vscode.executeCodeActionProvider", uri, range, kind);
+    return actions.find((a) => a.title.includes("#tiger-inject"));
+  });
+  assert.ok(await vscode.workspace.applyEdit(action.edit));
+  assert.match(
+    document.getText(),
+    /\n\t#tiger-inject\(country_authority_add = [\d.]+\)\r?\n\tmodifier = \{/,
+  );
+  await eventually("the quick fix solves the problem", () => !findProblem());
+}
+
 exports.run = async function () {
   const [folder] = vscode.workspace.workspaceFolders;
   const file = (path) => vscode.Uri.joinPath(folder.uri, path);
@@ -110,6 +130,7 @@ exports.run = async function () {
   const localization = file("localization/english/tiger_test_l_english.yml");
   await testExpression(localization, "pdxlocalization");
   await testExpression(file("gui/tiger_test.gui"), "pdxscript");
+  await testQuickFix(file("common/laws/tiger_test.txt"));
   await vscode.window.showTextDocument(document);
 
   await run("tiger.restart");
